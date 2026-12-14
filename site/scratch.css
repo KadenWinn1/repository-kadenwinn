@@ -1,0 +1,167 @@
+/* This stylesheet is only for the from-scratch snowboarding page. */
+body {
+    margin: 0;
+    background-color: #eef3f5;
+    color: #263238;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: #176b82;
+}
+
+a:hover {
+    color: #0d4658;
+}
+
+.top-bar,
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px max(20px, calc((100% - 900px) / 2));
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+.top-bar a,
+.page-footer a {
+    text-decoration: none;
+}
+
+.top-bar span,
+.eyebrow {
+    color: #60747c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .08em;
+}
+
+.page-shell {
+    width: min(760px, calc(100% - 32px));
+    margin: 36px auto;
+}
+
+.intro-card,
+.section-card,
+.image-card {
+    margin-bottom: 20px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dbe4e7;
+}
+
+.intro-card {
+    padding-top: 42px;
+    padding-bottom: 40px;
+}
+
+h1,
+h2 {
+    margin-top: 0;
+    color: #1b3039;
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 18px;
+    font-size: clamp(38px, 7vw, 58px);
+}
+
+h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+.intro-text {
+    max-width: 580px;
+    color: #53666d;
+    font-size: 17px;
+}
+
+.jump-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.image-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.image-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.caption {
+    margin: 0;
+    padding: 12px 18px;
+    color: #60747c;
+    font-size: 13px;
+}
+
+.section-card p,
+.section-card li {
+    color: #465b63;
+}
+
+.section-card li {
+    margin: 7px 0;
+}
+
+.video-frame,
+.tableau-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 18px;
+    background-color: #e6edef;
+}
+
+.video-frame iframe,
+.tableau-frame iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.source-link,
+.back-link {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.page-footer {
+    border-top: 1px solid #dbe4e7;
+}
+
+@media (max-width: 560px) {
+    .top-bar,
+    .page-footer {
+        padding: 14px 16px;
+        font-size: 12px;
+    }
+
+    .top-bar span {
+        font-size: 10px;
+    }
+
+    .page-shell {
+        margin-top: 20px;
+    }
+
+    .intro-card,
+    .section-card {
+        padding: 21px;
+    }
+
+    .image-card {
+        padding: 0;
+    }
+}

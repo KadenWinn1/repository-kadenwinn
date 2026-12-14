@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snow Day Session Planner</title>
+    <style>
+        body { margin: 0; background: #eef3f5; color: #263238; font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+        header, main, footer { width: min(760px, calc(100% - 32px)); margin: auto; }
+        header { padding: 18px 0; border-bottom: 1px solid #d2dfe3; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+        a { color: #176b82; }
+        main { padding: 36px 0 50px; }
+        .panel { padding: 26px; background: #fff; border: 1px solid #dbe4e7; margin-bottom: 18px; }
+        h1 { margin-top: 0; margin-bottom: 8px; color: #1b3039; font-size: clamp(34px, 7vw, 48px); line-height: 1.15; }
+        h2 { margin: 0 0 14px; color: #1b3039; font-size: 21px; }
+        label { display: block; margin: 14px 0 6px; color: #53666d; font-weight: bold; }
+        select, button { width: 100%; padding: 12px; font: inherit; }
+        select { border: 1px solid #b9cbd0; background: white; color: #263238; }
+        button { margin-top: 18px; border: 0; background: #176b82; color: white; font-weight: bold; cursor: pointer; }
+        button:hover { background: #0d5268; }
+        #plan { padding-left: 24px; }
+        #plan li { padding: 6px 0; }
+        .small-note { color: #60747c; font-size: 14px; }
+        footer { padding: 16px 0 22px; border-top: 1px solid #d2dfe3; font-size: 14px; }
+        @media (max-width: 520px) { header { font-size: 12px; } .panel { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="scratch.html">← Snowboarding page</a>
+        <a href="index.html">Home and résumé</a>
+    </header>
+
+    <main>
+        <h1>Snow Day Session Planner</h1>
+        <p class="small-note">Pick a focus and the time you have. The planner will make a simple plan for your next day on the mountain.</p>
+
+        <div class="panel">
+            <label for="focus">What do you want to focus on?</label>
+            <select id="focus">
+                <option value="park">Park progression</option>
+                <option value="carving">Carving and turns</option>
+                <option value="switch">Riding switch</option>
+                <option value="fun">Just riding for fun</option>
+            </select>
+
+            <label for="time">How much time do you have?</label>
+            <select id="time">
+                <option value="short">About 1 hour</option>
+                <option value="medium">A few hours</option>
+                <option value="long">Most of the day</option>
+            </select>
+
+            <button id="make-plan" type="button">Make my plan</button>
+        </div>
+
+        <div class="panel" aria-live="polite">
+            <h2 id="plan-title">Your plan will appear here</h2>
+            <ol id="plan">
+                <li>Choose a focus and how long you have.</li>
+            </ol>
+            <p class="small-note" id="plan-note">Adjust the plan to match the weather, snow, and how you feel.</p>
+        </div>
+    </main>
+
+    <footer><a href="scratch.html">Back to the snowboarding page</a></footer>
+
+    <script>
+        const plans = {
+            park: ["Warm up on a familiar run.", "Pick one feature that feels comfortable.", "Practice one skill in short sets, then finish with a fun lap."],
+            carving: ["Warm up with relaxed turns.", "Choose an easy run and focus on smooth edge changes.", "Try the same turns on a slightly steeper run if conditions feel good."],
+            switch: ["Warm up riding the way you usually do.", "Practice a few short switch sections on a mellow run.", "Take a break, then try linking turns at a comfortable speed."],
+            fun: ["Start with a favorite run.", "Follow a new route or ride with a friend.", "Finish with one more lap you know you will enjoy."]
+        };
+
+        document.getElementById("make-plan").addEventListener("click", function () {
+            const focus = document.getElementById("focus").value;
+            const time = document.getElementById("time").value;
+            const title = document.getElementById("focus").selectedOptions[0].text;
+            const numberOfSteps = time === "short" ? 2 : 3;
+
+            document.getElementById("plan-title").textContent = title;
+            document.getElementById("plan").innerHTML = "";
+
+            for (let i = 0; i < numberOfSteps; i++) {
+                const item = document.createElement("li");
+                item.textContent = plans[focus][i];
+                document.getElementById("plan").appendChild(item);
+            }
+
+            document.getElementById("plan-note").textContent = "Stay within your comfort zone and change the plan if conditions call for it.";
+        });
+    </script>
+</body>
+</html>
